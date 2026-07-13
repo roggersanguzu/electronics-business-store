@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Mail } from "lucide-react";
+export default function ForgotPasswordPage(){return <div className="card p-8"><span className="grid size-13 place-items-center rounded-xl bg-blue-50 text-blue-600"><Mail/></span><h1 className="mt-5 text-3xl font-black">Reset password</h1><p className="mt-2 text-sm leading-6 text-slate-500">Enter your account email. We’ll send a time-limited reset link.</p><form className="mt-6 grid gap-4"><label><span className="label">Email address</span><input className="input" type="email"/></label><button className="btn btn-primary">Send reset link</button></form><Link href="/login" className="mt-5 block text-center text-sm font-bold text-blue-600">Back to sign in</Link></div>}

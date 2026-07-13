@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { AuthForm } from "@/components/auth/auth-form";
+export const metadata = { title: "Sign In" };
+export default function LoginPage(){return <div className="card p-7 sm:p-9"><h1 className="text-3xl font-black text-slate-900">Welcome back</h1><p className="mt-2 text-sm text-slate-500">Sign in to manage your orders and account.</p><AuthForm mode="login"/><div className="mt-3 text-right"><Link href="/forgot-password" className="text-xs font-bold text-blue-600">Forgot password?</Link></div><p className="mt-6 text-center text-sm text-slate-500">New to Musema? <Link className="font-bold text-blue-600" href="/register">Create an account</Link></p><p className="mt-3 text-center text-xs"><Link href="/admin/login" className="text-slate-400 hover:text-slate-600">Administrator sign in</Link></p></div>}

@@ -1,0 +1,8 @@
+import { NextRequest,NextResponse } from "next/server";
+import { requestUser } from "@/server/auth/session";
+import { listOrders } from "@/server/queries/orders";
+import { createOrder } from "@/server/services/order-service";
+import { createOrderSchema } from "@/server/validation/orders";
+import { rateLimit } from "@/server/integrations/redis";
+export async function GET(request:NextRequest){const user=await requestUser(request);if(!user)return NextResponse.json({error:"UNAUTHORIZED"},{status:401});try{return NextResponse.json({data:await listOrders({userId:user.role==="CUSTOMER"?user.id:undefined})})}catch(error){return NextResponse.json({error:"DATABASE_ERROR",message:error instanceof Error?error.message:"Unable to load orders"},{status:503})}}
+export async function POST(request:NextRequest){const ip=request.headers.get("x-forwarded-for")?.split(",")[0]||"unknown";const limit=await rateLimit(`checkout:${ip}`,10,60);if(!limit.allowed)return NextResponse.json({error:"RATE_LIMITED"},{status:429});const parsed=createOrderSchema.safeParse(await request.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:"VALIDATION_ERROR",details:parsed.error.flatten()},{status:400});try{const user=await requestUser(request);const order=await createOrder(parsed.data,{userId:user?.id,cartSessionId:request.cookies.get("musema_cart")?.value,ipAddress:ip});return NextResponse.json({data:order},{status:201})}catch(error){const message=error instanceof Error?error.message:"Unable to create order";return NextResponse.json({error:message.startsWith("INSUFFICIENT_STOCK")?"INSUFFICIENT_STOCK":"ORDER_FAILED",message},{status:message.startsWith("INSUFFICIENT_STOCK")?409:500})}}
