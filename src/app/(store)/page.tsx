@@ -25,8 +25,8 @@ export default async function HomePage() {
   return (
     <>
       <section className="overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white">
-        <div className="container-app grid min-h-[570px] items-center gap-10 py-16 lg:grid-cols-2">
-          <div>
+        <div className="container-app grid items-center gap-6 py-8 sm:py-12 lg:min-h-[570px] lg:grid-cols-2 lg:gap-10 lg:py-16">
+          <div className="order-2 lg:order-1">
             <span className="badge bg-blue-500/15 text-blue-300 ring-1 ring-blue-400/30">
               Technology you can trust
             </span>
@@ -59,7 +59,7 @@ export default async function HomePage() {
               </span>
             </div>
           </div>
-          <div className="relative min-w-0"><HeroDevices /></div>
+          <div className="relative order-1 block w-full min-w-0 lg:order-2"><HeroDevices /></div>
         </div>
       </section>
       <section className="border-b border-slate-200 bg-white">

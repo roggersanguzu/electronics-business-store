@@ -281,21 +281,36 @@ a {
   .container-app {
     width: min(100% - 1.25rem, 80rem);
   }
-  .device-stage { height: 390px; margin-top: .5rem; overflow: hidden; }
-  .device-scene { inset: 5px 0 32px; }
-  .phone { width: 148px; height: 300px; padding: 5px; border-radius: 29px; }
+  .device-stage {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 330px;
+    margin-inline: auto;
+    overflow: visible;
+    visibility: visible;
+    opacity: 1;
+  }
+  .device-scene { inset: 4px 0 22px; }
+  .phone { width: 132px; height: 268px; padding: 5px; border-radius: 27px; }
   .phone::before { border-radius: 27px; }
   .phone-screen, .phone-shine { border-radius: 24px; }
-  .phone-iphone { left: 12px; top: 22px; }
-  .phone-galaxy { right: 10px; top: 58px; }
-  .screen-copy { left: 14px; top: 58px; }
-  .screen-copy strong { font-size: 18px; }
-  .floating-spec { min-width: 132px; padding: 8px 9px; }
-  .spec-camera { left: 0; top: 263px; }
+  .phone-iphone { left: 6%; top: 17px; }
+  .phone-galaxy { right: 5%; top: 43px; }
+  .screen-copy { left: 12px; top: 52px; }
+  .screen-copy strong { font-size: 16px; }
+  .screen-dock { bottom: 12px; gap: 5px; padding: 5px; }
+  .screen-dock span { width: 15px; height: 15px; border-radius: 5px; }
+  .galaxy-camera { left: 13px; top: 18px; grid-template-columns: 21px 21px; gap: 7px; }
+  .galaxy-camera i { width: 21px; height: 21px; border-width: 3px; }
+  .galaxy-camera b { width: 7px; height: 7px; margin: 7px; }
+  .floating-spec { min-width: 122px; padding: 7px 8px; }
+  .spec-camera { left: 0; top: 232px; }
   .spec-trust { right: 0; top: 4px; }
-  .chip-5g { right: 0; top: 245px; }
-  .chip-spatial { left: 126px; bottom: 14px; }
-  .orbit-a { left: -18px; top: 125px; width: 370px; }
+  .chip-5g { right: 0; top: 219px; }
+  .chip-spatial { left: 36%; bottom: 4px; }
+  .orbit-a { left: -18px; top: 110px; width: 370px; }
   .orbit-b { right: -30px; top: 55px; width: 235px; height: 235px; }
+  .stage-floor { bottom: 4px; }
   .drag-hint { display: none; }
 }
