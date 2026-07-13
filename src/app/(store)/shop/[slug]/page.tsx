@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Check, ChevronRight, ShieldCheck, Star, Truck } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/store/product-card";
@@ -9,6 +10,20 @@ import { formatCurrency } from "@/lib/utils";
 import { getProductBySlug, listCatalogProducts } from "@/server/queries/catalog";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+  if (!product) return { title: "Product Not Found", robots: { index: false, follow: false } };
+  const description = `${product.name} by ${product.brand}. ${product.description}`.slice(0, 155);
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical: `/shop/${product.slug}` },
+    openGraph: { type: "website", title: product.name, description, url: `/shop/${product.slug}`, images: product.image.startsWith("http") ? [{ url: product.image, alt: product.name }] : undefined },
+    twitter: { card: "summary_large_image", title: product.name, description, images: product.image.startsWith("http") ? [product.image] : undefined },
+  };
+}
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

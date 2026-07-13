@@ -12,7 +12,7 @@ export async function getCartView(sessionId?: string){if(!sessionId)return {item
 export async function setCartItem(sessionId: string, productId: string, quantity: number) {
   await connectMongo();
   const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-  const cart = await CartModel.findOneAndUpdate({ sessionId }, { $setOnInsert: { sessionId }, $set: { expiresAt } }, { new: true, upsert: true });
+  const cart = await CartModel.findOneAndUpdate({ sessionId }, { $setOnInsert: { sessionId }, $set: { expiresAt } }, { returnDocument: "after", upsert: true });
   const existing = cart.items.find((item) => String(item.productId) === productId);
   if (quantity <= 0) cart.items.pull({ productId });
   else if (existing) existing.quantity = Math.min(50, quantity);

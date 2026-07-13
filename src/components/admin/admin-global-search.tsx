@@ -73,7 +73,7 @@ export function AdminGlobalSearch() {
             }
           }}
           onFocus={() => query.trim().length >= 2 && setOpen(true)}
-          className="input h-10 bg-slate-50 pl-10 pr-10 text-sm dark:bg-slate-950"
+          className="input input-with-icon h-10 bg-slate-50 pr-10 text-sm dark:bg-slate-950"
           placeholder="Search orders, products, or customers..."
           autoComplete="off"
         />

@@ -1,10 +1,11 @@
 export const siteConfig = {
   name: "Musema Electronics",
   shortName: "Musema",
+  url: "https://musemaelectronics.com",
   description: "Reliable electronics for home, work, and business.",
-  phone: "+256 700 123 456",
+  phone: "+256753279874",
   email: "support@musemaelectronics.com",
-  address: "Arua City, Uganda",
+  address: "Kampala, Uganda",
   currency: "UGX",
 };
 

@@ -7,7 +7,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { formatCurrency } from "@/lib/utils";
 import { getCartView } from "@/server/services/cart-service";
 
-export const metadata = { title: "Shopping Cart" };
+export const metadata = { title: "Shopping Cart", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function CartPage() {

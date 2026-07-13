@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
   ArrowRight,
   BadgeCheck,
@@ -18,6 +19,7 @@ import { listCatalogProducts, listCategories } from "@/server/queries/catalog";
 const icons = { computers: Laptop, smartphones: Smartphone, televisions: Tv, audio: Headphones, networking: Wifi };
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Genuine Electronics in Kampala", description: "Shop genuine smartphones, laptops, TVs, audio, networking equipment, and accessories with delivery and support in Kampala, Uganda.", alternates: { canonical: "/" } };
 export default async function HomePage() {
   const [categories, products] = await Promise.all([listCategories(), listCatalogProducts({ featured: true, limit: 8 })]);
   return (
@@ -57,7 +59,7 @@ export default async function HomePage() {
               </span>
             </div>
           </div>
-          <div className="relative hidden lg:block"><HeroDevices /></div>
+          <div className="relative min-w-0"><HeroDevices /></div>
         </div>
       </section>
       <section className="border-b border-slate-200 bg-white">

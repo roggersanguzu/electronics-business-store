@@ -17,7 +17,7 @@ function ProductSearch({ mobile = false, onSubmit }: { mobile?: boolean; onSubmi
         id={mobile ? "mobile-product-search" : "product-search"}
         name="q"
         type="search"
-        className="input h-10 bg-slate-50 pl-9 pr-16 text-sm dark:bg-slate-900"
+        className="input input-with-icon-actions h-10 bg-slate-50 text-sm dark:bg-slate-900"
         placeholder="Search products..."
       />
       <button type="submit" className="absolute right-1 top-1/2 -translate-y-1/2 rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-bold text-white hover:bg-blue-700">
@@ -51,7 +51,7 @@ export function StoreHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-      <div className="bg-slate-900 py-2 text-center text-xs font-medium text-white dark:bg-black">Free delivery in Arua on orders above UGX 500,000</div>
+      <div className="bg-slate-900 py-2 text-center text-xs font-medium text-white dark:bg-black">Free delivery in Kampala on orders above UGX 500,000</div>
       <div className="container-app flex h-18 items-center gap-3">
         <Link href="/" onClick={closePanels} className="flex shrink-0 items-center gap-2 text-lg font-black text-slate-900 dark:text-white">
           <span className="rounded-xl bg-blue-600 p-2 text-white"><Zap size={20} fill="currentColor" /></span>

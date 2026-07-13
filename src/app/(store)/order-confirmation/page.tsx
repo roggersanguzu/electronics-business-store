@@ -1,5 +1,5 @@
 import Link from "next/link";
 import { CheckCircle2, Mail } from "lucide-react";
 
-export const metadata = { title: "Order Received" };
+export const metadata = { title: "Order Received", robots: { index: false, follow: false } };
 export default async function ConfirmationPage({searchParams}:{searchParams:Promise<{order?:string}>}) { const {order}=await searchParams;const orderNumber=order??"your order";return <div className="container-app grid min-h-[65vh] place-items-center py-14"><div className="card max-w-xl p-8 text-center sm:p-12"><span className="mx-auto grid size-20 place-items-center rounded-full bg-green-100 text-green-600"><CheckCircle2 size={42} /></span><h1 className="mt-6 text-3xl font-black text-slate-900">Your order is received</h1><p className="mt-3 leading-7 text-slate-600">Order <strong>{orderNumber}</strong> is pending confirmation. We will verify stock and notify you of the next step.</p><div className="mt-6 rounded-xl bg-blue-50 p-4 text-sm text-blue-800"><Mail className="mx-auto mb-2" size={21} />Updates will be sent to your email and phone.</div><div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">{order&&<Link href={`/account/orders/${order}`} className="btn btn-primary">View order status</Link>}<Link href="/shop" className="btn btn-secondary">Continue shopping</Link></div></div></div>; }

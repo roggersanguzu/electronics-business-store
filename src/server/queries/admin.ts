@@ -5,12 +5,14 @@ import { OrderModel } from "@/server/db/models/order";
 import { PaymentModel } from "@/server/db/models/payment";
 import { ProductModel } from "@/server/db/models/product";
 import { UserModel } from "@/server/db/models/user";
+import { NotificationModel } from "@/server/db/models/notification";
 export async function getAdminSummary(){await connectMongo();const [sales,orders,customers,lowStock]=await Promise.all([OrderModel.aggregate<{total:number}>([{$match:{paymentStatus:"PAID"}},{$group:{_id:null,total:{$sum:"$total"}}}]),OrderModel.countDocuments(),UserModel.countDocuments({role:"CUSTOMER",status:"ACTIVE"}),ProductModel.countDocuments({status:"ACTIVE",$expr:{$lte:[{$subtract:["$stockOnHand","$stockReserved"]},"$lowStockThreshold"]}})]);return {revenue:sales[0]?.total??0,orders,customers,lowStock}}
 export async function listPayments(){await connectMongo();return PaymentModel.find().populate({path:"orderId",select:"orderNumber customerName"}).sort({createdAt:-1}).limit(100).lean()}
 export async function listInvoices(){await connectMongo();return InvoiceModel.find().populate({path:"orderId",select:"orderNumber customerName total"}).sort({createdAt:-1}).limit(100).lean()}
 export async function listAdministrators(){await connectMongo();return UserModel.find({role:{$in:["ADMIN","SUPER_ADMIN"]},status:{$ne:"DELETED"}}).sort({createdAt:1}).lean()}
 export async function listAuditLogs(){await connectMongo();return AuditLogModel.find().populate("actorId","firstName lastName email").sort({createdAt:-1}).limit(250).lean()}
 export async function listCustomers(){await connectMongo();return UserModel.find({role:"CUSTOMER",status:{$ne:"DELETED"}}).sort({createdAt:-1}).limit(250).lean()}
+export async function listNotifications(){await connectMongo();return NotificationModel.find().sort({createdAt:-1}).limit(250).lean()}
 
 export type AdminSearchResult = {
   id: string;

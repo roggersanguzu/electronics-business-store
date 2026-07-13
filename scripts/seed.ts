@@ -35,7 +35,7 @@ async function seed() {
   const categoryIds = new Map(categories.map((item) => [item.slug, item._id]));
   for (const item of productSeeds) {
     const { category, ...product } = item;
-    await ProductModel.findOneAndUpdate({ sku: product.sku }, { $set: { ...product, categoryId: categoryIds.get(category), status: "ACTIVE", lowStockThreshold: 5, images: [] } }, { upsert: true, returnDocument: "after", runValidators: true });
+    await ProductModel.findOneAndUpdate({ sku: product.sku }, { $set: { ...product, categoryId: categoryIds.get(category), status: "ACTIVE", lowStockThreshold: 5 }, $setOnInsert: { images: [] } }, { upsert: true, returnDocument: "after", runValidators: true });
   }
   const name = email.split("@")[0].split(/[._-]/);
   const passwordHash = await hash(password, 12);
@@ -58,7 +58,7 @@ async function seed() {
   );
   await SystemSettingModel.findOneAndUpdate(
     { key: "businessProfile" },
-    { $setOnInsert: { value: { businessName: "Musema Electronics", email: "support@musemaelectronics.com", phone: "+256 700 123 456", address: "Arua City, Uganda", currency: "UGX", timezone: "Africa/Kampala", taxId: "", lowStockThreshold: 5 } } },
+    { $set: { value: { businessName: "Musema Electronics", email: "support@musemaelectronics.com", phone: "+256753279874", address: "Kampala, Uganda", currency: "UGX", timezone: "Africa/Kampala", taxId: "", lowStockThreshold: 5 } } },
     { upsert: true },
   );
   await Promise.all([CategoryModel.syncIndexes(), ProductModel.syncIndexes(), UserModel.syncIndexes()]);

@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Search } from "lucide-react";
+import { Bell, Boxes, ClipboardList, CreditCard, Download, FileText, Search, ShieldCheck, ShoppingBag, Tags, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -10,20 +10,33 @@ import { StatusBadge } from "@/components/ui/status-badge";
 export type TableRow = { id: string; cells: string[]; status?: string; href?: string };
 
 const pageSize = 10;
+const sectionIcons: Record<string, LucideIcon> = {
+  administrators: ShieldCheck,
+  audit: ShieldCheck,
+  categories: Tags,
+  customers: Users,
+  inventory: Boxes,
+  invoices: FileText,
+  notifications: Bell,
+  orders: ClipboardList,
+  payments: CreditCard,
+  products: ShoppingBag,
+};
 
 function escapeCsvCell(value: string) {
   return `"${value.replaceAll('"', '""')}"`;
 }
 
-export function SectionPage({ title, description, icon, action, actionHref, columns, rows }: {
+export function SectionPage({ title, description, iconName, action, actionHref, columns, rows }: {
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconName: keyof typeof sectionIcons;
   action?: string;
   actionHref?: string;
   columns: string[];
   rows: TableRow[];
 }) {
+  const Icon = sectionIcons[iconName];
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
   const [page, setPage] = useState(1);
@@ -67,13 +80,13 @@ export function SectionPage({ title, description, icon, action, actionHref, colu
 
   return (
     <>
-      <PageHeader title={title} description={description} icon={icon} action={action} actionHref={actionHref} />
+      <PageHeader title={title} description={description} icon={Icon} action={action} actionHref={actionHref} />
       <section className="card overflow-hidden">
         <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row dark:border-slate-700">
           <label className="relative flex-1">
             <span className="sr-only">Search {title.toLowerCase()}</span>
             <Search size={17} className="pointer-events-none absolute left-3 top-3 text-slate-400" />
-            <input value={query} onChange={(event) => updateQuery(event.target.value)} className="input h-10 pl-9 text-sm" placeholder={`Search ${title.toLowerCase()}...`} />
+            <input value={query} onChange={(event) => updateQuery(event.target.value)} className="input input-with-icon h-10 text-sm" placeholder={`Search ${title.toLowerCase()}...`} />
           </label>
           <label>
             <span className="sr-only">Filter by status</span>

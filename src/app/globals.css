@@ -97,6 +97,13 @@ a {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgb(37 99 235 / 0.12);
 }
+.input.input-with-icon {
+  padding-left: 2.65rem;
+}
+.input.input-with-icon-actions {
+  padding-left: 2.65rem;
+  padding-right: 4.25rem;
+}
 .label {
   display: block;
   margin-bottom: 0.4rem;
@@ -274,4 +281,21 @@ a {
   .container-app {
     width: min(100% - 1.25rem, 80rem);
   }
+  .device-stage { height: 390px; margin-top: .5rem; overflow: hidden; }
+  .device-scene { inset: 5px 0 32px; }
+  .phone { width: 148px; height: 300px; padding: 5px; border-radius: 29px; }
+  .phone::before { border-radius: 27px; }
+  .phone-screen, .phone-shine { border-radius: 24px; }
+  .phone-iphone { left: 12px; top: 22px; }
+  .phone-galaxy { right: 10px; top: 58px; }
+  .screen-copy { left: 14px; top: 58px; }
+  .screen-copy strong { font-size: 18px; }
+  .floating-spec { min-width: 132px; padding: 8px 9px; }
+  .spec-camera { left: 0; top: 263px; }
+  .spec-trust { right: 0; top: 4px; }
+  .chip-5g { right: 0; top: 245px; }
+  .chip-spatial { left: 126px; bottom: 14px; }
+  .orbit-a { left: -18px; top: 125px; width: 370px; }
+  .orbit-b { right: -30px; top: 55px; width: 235px; height: 235px; }
+  .drag-hint { display: none; }
 }

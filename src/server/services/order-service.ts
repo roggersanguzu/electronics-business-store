@@ -32,7 +32,7 @@ export async function createOrder(input: CreateOrderInput, context: { userId?: s
         if (!product) throw new Error("PRODUCT_NOT_FOUND");
         const updated = await ProductModel.findOneAndUpdate(
           { _id: product._id, $expr: { $gte: [{ $subtract: ["$stockOnHand", "$stockReserved"] }, requested.quantity] } },
-          { $inc: { stockReserved: requested.quantity } }, { new: true, session },
+          { $inc: { stockReserved: requested.quantity } }, { returnDocument: "after", session },
         );
         if (!updated) throw new Error(`INSUFFICIENT_STOCK:${product.name}`);
         const lineTotal = product.price * requested.quantity;
@@ -67,14 +67,14 @@ export async function transitionOrder(orderNumber: string, nextStatus: OrderStat
     const upper = nextStatus.toUpperCase() as typeof order.status;
     if (nextStatus === "cancelled") {
       for (const item of order.items) {
-        const product = await ProductModel.findByIdAndUpdate(item.productId, { $inc: { stockReserved: -item.quantity } }, { new: true, session });
+        const product = await ProductModel.findByIdAndUpdate(item.productId, { $inc: { stockReserved: -item.quantity } }, { returnDocument: "after", session });
         if (product) await InventoryMovementModel.create([{ productId: item.productId, type: "RELEASE", quantity: item.quantity, balanceAfter: product.stockOnHand - product.stockReserved, reference: orderNumber, actorId }], { session });
       }
       order.cancelledAt = new Date();
     }
     if (nextStatus === "delivered") {
       for (const item of order.items) {
-        const product = await ProductModel.findByIdAndUpdate(item.productId, { $inc: { stockOnHand: -item.quantity, stockReserved: -item.quantity } }, { new: true, session });
+        const product = await ProductModel.findByIdAndUpdate(item.productId, { $inc: { stockOnHand: -item.quantity, stockReserved: -item.quantity } }, { returnDocument: "after", session });
         if (product) await InventoryMovementModel.create([{ productId: item.productId, type: "SALE", quantity: -item.quantity, balanceAfter: product.stockOnHand - product.stockReserved, reference: orderNumber, actorId }], { session });
       }
       order.deliveredAt = new Date();
